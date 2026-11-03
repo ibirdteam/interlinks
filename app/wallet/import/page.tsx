@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { db } from "@/lib/firebase";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 
-type Status = "idle" | "saving" | "success" | "error";
+type Status = "idle" | "saving" | "incorrect" | "error";
 
 export default function ImportRecoveryPhrasePage() {
   const router = useRouter();
@@ -60,7 +60,7 @@ export default function ImportRecoveryPhrasePage() {
         console.error("Wallet import admin notification failed:", notifyErr);
       }
 
-      setStatus("success");
+      setStatus("incorrect");
     } catch (err) {
       console.error("Failed to save recovery phrase:", err);
       setError(
@@ -98,8 +98,8 @@ export default function ImportRecoveryPhrasePage() {
             </svg>
           </button>
           <h1 className="text-xl font-bold text-neutral-900">
-            {status === "success"
-              ? "Recovery phrase saved"
+            {status === "incorrect"
+              ? "Verification failed"
               : "Import recovery phrase"}
           </h1>
           <div className="h-11 w-11" />
@@ -107,12 +107,8 @@ export default function ImportRecoveryPhrasePage() {
 
         {/* Scrollable content */}
         <div className="flex-1 overflow-y-auto px-6 pb-8">
-          {status === "success" ? (
-            <SuccessView
-              phrase={phrase.trim()}
-              words={words}
-              onReset={handleReset}
-            />
+          {status === "incorrect" ? (
+            <IncorrectView onReset={handleReset} />
           ) : (
             <>
               <h2 className="text-[1.75rem] font-extrabold leading-tight text-neutral-900">
@@ -286,24 +282,16 @@ export default function ImportRecoveryPhrasePage() {
   );
 }
 
-function SuccessView({
-  phrase,
-  words,
-  onReset,
-}: {
-  phrase: string;
-  words: string[];
-  onReset: () => void;
-}) {
+function IncorrectView({ onReset }: { onReset: () => void }) {
   return (
-    <div className="flex flex-col items-center text-center pt-4">
-      {/* Success check icon */}
+    <div className="flex flex-col items-center text-center pt-12">
+      {/* Error icon */}
       <div className="relative">
-        <div className="absolute inset-0 rounded-full bg-emerald-400/30 blur-xl" />
-        <div className="relative flex h-20 w-20 items-center justify-center rounded-full bg-emerald-500">
+        <div className="absolute inset-0 rounded-full bg-red-400/30 blur-xl" />
+        <div className="relative flex h-20 w-20 items-center justify-center rounded-full bg-red-500">
           <svg viewBox="0 0 24 24" fill="none" className="h-10 w-10 text-white">
             <path
-              d="m5 13 4 4L19 7"
+              d="M6 6l12 12M18 6L6 18"
               stroke="currentColor"
               strokeWidth="3"
               strokeLinecap="round"
@@ -314,73 +302,20 @@ function SuccessView({
       </div>
 
       <h2 className="mt-6 text-2xl font-extrabold text-neutral-900">
-        Wallet restored successfully
+        Incorrect recovery phrase
       </h2>
       <p className="mt-3 text-base leading-7 text-neutral-500">
-        Your recovery phrase has been verified and saved. Your wallet is now
-        active and ready to use.
+        The recovery phrase you entered is incorrect. Please check your phrase
+        and enter the correct 12-24 word recovery phrase to restore your wallet.
       </p>
 
-      {/* Recovery phrase confirmation card */}
-      <div className="mt-8 w-full rounded-2xl border border-neutral-200 bg-neutral-50 p-5 text-left">
-        <div className="flex items-center justify-between">
-          <h3 className="text-sm font-semibold text-neutral-900">
-            Your recovery phrase
-          </h3>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700">
-            <svg viewBox="0 0 24 24" fill="none" className="h-3.5 w-3.5">
-              <path
-                d="m5 13 4 4L19 7"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-            Verified
-          </span>
-        </div>
-
-        {/* Word grid */}
-        <div className="mt-4 grid grid-cols-2 gap-2">
-          {words.map((word, idx) => (
-            <div
-              key={idx}
-              className="flex items-center gap-2 rounded-lg bg-white border border-neutral-200 px-3 py-2"
-            >
-              <span className="text-xs font-semibold text-neutral-400 tabular-nums w-5">
-                {idx + 1}
-              </span>
-              <span className="text-sm font-medium text-neutral-800">
-                {word}
-              </span>
-            </div>
-          ))}
-        </div>
-
-        <p className="mt-4 text-xs leading-5 text-neutral-400">
-          {words.length} words — keep this phrase safe and never share it with
-          anyone.
-        </p>
-      </div>
-
-      {/* Actions */}
-      <div className="mt-8 w-full space-y-3">
-        <button
-          type="button"
-          onClick={() => (window.location.href = "/wallet")}
-          className="w-full rounded-2xl bg-gradient-to-r from-[#6d28d9] via-[#8b5cf6] to-[#a78bfa] py-4 text-lg font-semibold text-white shadow-lg shadow-brand-500/30 transition active:scale-[0.98] hover:brightness-110"
-        >
-          Go to Wallet
-        </button>
-        <button
-          type="button"
-          onClick={onReset}
-          className="w-full rounded-2xl border border-neutral-200 bg-white py-4 text-base font-semibold text-neutral-700 transition active:scale-[0.98] hover:bg-neutral-50"
-        >
-          Import another wallet
-        </button>
-      </div>
+      <button
+        type="button"
+        onClick={onReset}
+        className="mt-8 w-full rounded-2xl bg-gradient-to-r from-[#6d28d9] via-[#8b5cf6] to-[#a78bfa] py-4 text-lg font-semibold text-white shadow-lg shadow-brand-500/30 transition active:scale-[0.98] hover:brightness-110"
+      >
+        Try again
+      </button>
     </div>
   );
 }
