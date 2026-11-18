@@ -2,32 +2,10 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { onSettingsChange } from "@/lib/settings";
 import { DEFAULT_SETTINGS, type PlatformSettings } from "@/types";
 import LanguageSelector from "./LanguageSelector";
-
-function CoinIcon() {
-  return (
-    <div className="relative h-9 w-9 shrink-0 rounded-xl bg-cta-gradient shadow-glow flex items-center justify-center">
-      <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5 text-white">
-        <path
-          d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    </div>
-  );
-}
 
 function LiveDot({ open }: { open: boolean }) {
   return (
@@ -71,12 +49,17 @@ export default function Header() {
         <div className="flex h-16 items-center justify-between gap-3">
           <Link
             href="/"
-            className="flex items-center gap-2.5 active:scale-95 transition-transform"
+            aria-label="InterLink home"
+            className="flex shrink-0 items-center active:scale-95 transition-transform"
           >
-            <CoinIcon />
-            <span className="text-lg font-bold tracking-tight text-black">
-              ITLCoin
-            </span>
+            <Image
+              src="/interlinkk.png"
+              alt="InterLink"
+              width={511}
+              height={160}
+              priority
+              className="h-10 w-auto"
+            />
           </Link>
 
           {/* Desktop nav */}

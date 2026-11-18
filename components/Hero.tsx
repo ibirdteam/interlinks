@@ -38,83 +38,6 @@ function LiveBadge({ open }: { open: boolean }) {
   );
 }
 
-function GlobeVisual() {
-  return (
-    <div className="relative mx-auto w-full max-w-md aspect-square hidden lg:block">
-      {/* Glow behind globe */}
-      <div className="absolute inset-8 rounded-full bg-brand-400/30 blur-3xl" />
-
-      {/* Globe sphere */}
-      <div className="absolute inset-6 rounded-full bg-gradient-to-br from-[#1a0f3d] via-[#2d1b69] to-[#1a0f3d] shadow-[0_0_80px_-10px_rgba(139,92,246,0.5)] overflow-hidden">
-        {/* Grid lines on globe */}
-        <div
-          className="absolute inset-0 opacity-30"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(167,139,250,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(167,139,250,0.3) 1px, transparent 1px)",
-            backgroundSize: "40px 40px",
-            borderRadius: "50%",
-          }}
-        />
-        {/* Inner highlight */}
-        <div className="absolute top-6 left-10 w-24 h-24 rounded-full bg-white/10 blur-2xl" />
-      </div>
-
-      {/* Orbiting coins */}
-      <div className="absolute inset-0 animate-[spin_20s_linear_infinite]">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2">
-          <CoinBadge label="ITL" gold />
-        </div>
-        <div className="absolute top-1/4 right-0 translate-x-1/2 -translate-y-1/2">
-          <CoinBadge label="USDT" />
-        </div>
-        <div className="absolute bottom-1/4 right-0 translate-x-1/2 translate-y-1/2">
-          <CoinBadge label="ITL" />
-        </div>
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2">
-          <CoinBadge label="USDT" gold />
-        </div>
-        <div className="absolute bottom-1/4 left-0 -translate-x-1/2 translate-y-1/2">
-          <CoinBadge label="ITL" />
-        </div>
-        <div className="absolute top-1/4 left-0 -translate-x-1/2 -translate-y-1/2">
-          <CoinBadge label="USDT" />
-        </div>
-      </div>
-
-      {/* Center coin */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10">
-        <div className="relative">
-          <div className="absolute inset-0 rounded-full bg-amber-400/40 blur-xl animate-pulse" />
-          <div className="relative h-16 w-16 rounded-full bg-gradient-to-br from-amber-300 to-amber-500 flex items-center justify-center shadow-lg border-2 border-amber-200/50">
-            <span className="text-xs font-extrabold text-amber-900">ITL</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function CoinBadge({ label, gold }: { label: string; gold?: boolean }) {
-  return (
-    <div
-      className={`h-9 w-9 rounded-full flex items-center justify-center shadow-lg border-2 ${
-        gold
-          ? "bg-gradient-to-br from-amber-300 to-amber-500 border-amber-200/50"
-          : "bg-white border-brand-200"
-      }`}
-    >
-      <span
-        className={`text-[9px] font-extrabold ${
-          gold ? "text-amber-900" : "text-brand-700"
-        }`}
-      >
-        {label}
-      </span>
-    </div>
-  );
-}
-
 function TrustPills() {
   const items = [
     {
@@ -195,20 +118,24 @@ export default function Hero() {
   return (
     <section
       id="how-it-works"
-      className="relative overflow-hidden bg-gradient-to-br from-[#2d1b69] via-[#3b1d8a] to-[#1a0f3d]"
+      className="relative overflow-hidden bg-[#100b26]"
     >
-      {/* Background grid */}
       <div
-        className="absolute inset-0 opacity-20"
+        aria-hidden="true"
+        className="absolute inset-0 bg-cover"
         style={{
-          backgroundImage:
-            "linear-gradient(rgba(167,139,250,0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(167,139,250,0.15) 1px, transparent 1px)",
-          backgroundSize: "48px 48px",
+          backgroundImage: "url('/bin.jpg')",
+          backgroundPosition: "center 42%",
         }}
       />
-      {/* Glow accents */}
-      <div className="absolute top-0 left-1/4 h-96 w-96 rounded-full bg-brand-500/20 blur-3xl" />
-      <div className="absolute bottom-0 right-1/4 h-96 w-96 rounded-full bg-amber-500/10 blur-3xl" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0"
+        style={{
+          backgroundImage:
+            "linear-gradient(90deg, rgba(10,7,28,0.94) 0%, rgba(20,13,49,0.84) 48%, rgba(20,13,49,0.68) 100%), linear-gradient(0deg, rgba(13,9,32,0.82) 0%, rgba(13,9,32,0.08) 55%, rgba(13,9,32,0.18) 100%)",
+        }}
+      />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20 pb-16 sm:pb-20">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-8 items-center">
@@ -268,9 +195,6 @@ export default function Hero() {
 
             <TrustPills />
           </div>
-
-          {/* Right visual */}
-          <GlobeVisual />
         </div>
       </div>
 

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import StatsRow from "@/components/StatsRow";
@@ -35,33 +36,13 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             <div className="lg:col-span-1">
-              <div className="flex items-center gap-2.5">
-                <div className="relative h-8 w-8 shrink-0 rounded-xl bg-cta-gradient shadow-glow flex items-center justify-center">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    className="h-4 w-4 text-white"
-                  >
-                    <path
-                      d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                    <path
-                      d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </div>
-                <span className="text-lg font-bold tracking-tight text-black">
-                  ITLCoin
-                </span>
-              </div>
+              <Image
+                src="/interlinkk.png"
+                alt="InterLink"
+                width={511}
+                height={160}
+                className="h-11 w-auto"
+              />
               <p className="mt-4 text-sm leading-6 text-neutral-600 max-w-xs">
                 Redeem your ITL tokens for BEP-20 USDT. Manually-verified
                 payouts, a transparent fixed rate, and a fast 4-step process.

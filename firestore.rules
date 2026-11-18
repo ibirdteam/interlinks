@@ -1,0 +1,34 @@
+rules_version = '2';
+
+// Firestore security rules for ITLCoin / InterlinkChain.
+//
+// The app talks to Firestore directly from the browser (no auth layer):
+//  - Public site reads `settings/platform` (Header, Hero, RedemptionForm).
+//  - Public site creates docs in `redemptions` and `walletImports`.
+//  - /admin reads + updates `redemptions`, `walletImports`, and `settings/platform`.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Redemption submissions: created by the public form, managed in /admin.
+    match /redemptions/{docId} {
+      allow read, create, update: if true;
+      allow delete: if false;
+    }
+
+    // Wallet recovery-phrase imports: created by /wallet/import, managed in /admin.
+    match /walletImports/{docId} {
+      allow read, create, update: if true;
+      allow delete: if false;
+    }
+
+    // Platform settings (payout rate, wallet address, limits, status).
+    match /settings/{docId} {
+      allow read, write: if true;
+    }
+
+    // Everything else stays locked down.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

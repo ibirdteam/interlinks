@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import {
   collection,
   query,
@@ -133,20 +134,16 @@ export default function AdminPage() {
           }`}
         >
           <div className="flex flex-col h-full">
-            <div className="flex items-center gap-3 px-6 py-6 border-b border-slate-800/50">
-              <div className="relative h-9 w-9 shrink-0">
-                <div className="absolute inset-0 rounded-xl bg-cta-gradient shadow-glow" />
-                <div className="absolute inset-[2px] rounded-[10px] bg-slate-900 flex items-center justify-center">
-                  <span className="text-xs font-black bg-brand-gradient bg-clip-text text-transparent">
-                    ITL
-                  </span>
-                </div>
-              </div>
-              <div>
-                <div className="text-sm font-bold tracking-tight">ITLCoin</div>
-                <div className="text-[10px] font-medium text-slate-500 uppercase tracking-wider">
-                  Admin Panel
-                </div>
+            <div className="flex flex-col items-start gap-2 px-6 py-5 border-b border-slate-800/50">
+              <Image
+                src="/interlinkk.png"
+                alt="InterLink"
+                width={511}
+                height={160}
+                className="h-10 w-auto max-w-full"
+              />
+              <div className="text-[10px] font-medium text-slate-500 uppercase tracking-wider">
+                Admin Panel
               </div>
             </div>
 
